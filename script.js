@@ -22,6 +22,11 @@
   const projectsRail = document.getElementById("projectsRail");
   const projectCards = document.querySelectorAll(".project-card");
   const projectRows = document.querySelectorAll(".project-list__row");
+  const tactoNavLinks = document.querySelectorAll("[data-tacto-target]");
+  const tactoSections = document.querySelectorAll("[data-tacto-section]");
+  const tactoProgress = document.getElementById("tactoProgress");
+  const tactoView = document.getElementById("view-tacto");
+  const revealEls = document.querySelectorAll(".reveal");
   const toastEl = document.getElementById("toast");
 
   let toastTimer = null;
@@ -63,6 +68,13 @@
 
     closeMenu();
     window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (key === "tacto") {
+      requestAnimationFrame(() => {
+        updateTactoScroll();
+        triggerVisibleReveals();
+      });
+    }
   }
 
   function syncMenuGhost() {
@@ -217,12 +229,77 @@
     );
   }
 
+  // Navegación suave y resaltado por scroll en TACTO
+  function setActiveTactoLink(sectionId) {
+    document.querySelectorAll(".tacto-nav__link").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.tactoTarget === sectionId);
+    });
+  }
+
+  function updateTactoScroll() {
+    if (body.dataset.route !== "tacto" || !tactoView) return;
+
+    const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = totalScrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / totalScrollable)) : 0;
+    if (tactoProgress) {
+      tactoProgress.style.transform = `scaleX(${ratio})`;
+    }
+
+    const probeY = window.scrollY + window.innerHeight * 0.34;
+    let activeId = tactoSections.length ? tactoSections[0].id : "";
+    tactoSections.forEach((sec) => {
+      if (sec.offsetTop <= probeY) {
+        activeId = sec.id;
+      }
+    });
+    if (activeId) {
+      setActiveTactoLink(activeId);
+    }
+  }
+
+  function triggerVisibleReveals() {
+    if (body.dataset.route !== "tacto") return;
+    const threshold = window.innerHeight * 0.92;
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < threshold) {
+        el.classList.add("is-visible");
+      }
+    });
+  }
+
+  tactoNavLinks.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const target = document.getElementById(trigger.dataset.tactoTarget);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-scroll-top]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      updateTactoScroll();
+      triggerVisibleReveals();
+    },
+    { passive: true }
+  );
+
   window.addEventListener("hashchange", () => navigate(getRouteFromHash(), false));
   window.addEventListener("resize", () => {
     updateFooterText(getRouteFromHash());
     if (menuOverlay.classList.contains("is-open")) {
       syncMenuGhost();
     }
+    updateTactoScroll();
   });
 
   // Carga inicial
