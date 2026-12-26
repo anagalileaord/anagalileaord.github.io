@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galilea — Diseñadora de producto</title>
+  <meta name="description" content="Portfolio de Ana Galilea, diseñadora de producto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light" data-route="inicio">
+
+  <!-- Barra de navegación superior -->
+  <header class="site-header" aria-label="Navegación principal">
+    <a href="#inicio" class="brand-link" data-nav="inicio" aria-label="Volver a inicio">Galilea</a>
+
+    <!-- Enlaces horizontales visibles en móvil/tableta (según frames Inicio · Tableta / Inicio · Móvil) -->
+    <nav class="compact-nav" aria-label="Secciones">
+      <a href="#proyectos" data-nav="proyectos">Proyectos</a>
+      <a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a>
+      <a href="#contacto" data-nav="contacto">Contacto</a>
+    </nav>
+
+    <!-- Icono de menú de 4 puntos (escritorio) -->
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menuOverlay"
+    >
+      <span class="dot-grid dot-grid--dark" aria-hidden="true">
+        <img src="assets/dot-filled.svg" width="13" height="13" alt="">
+        <img src="assets/dot-filled.svg" width="13" height="13" alt="">
+        <img src="assets/dot-bottom-left.svg" width="13" height="13" alt="">
+        <img src="assets/dot-bottom-right.svg" width="13" height="13" alt="">
+      </span>
+      <span class="dot-grid dot-grid--light" aria-hidden="true">
+        <img src="assets/dot-light-filled.svg" width="13" height="13" alt="">
+        <img src="assets/dot-light-filled.svg" width="13" height="13" alt="">
+        <img src="assets/dot-light-bottom-left.svg" width="13" height="13" alt="">
+        <img src="assets/dot-light-bottom-right.svg" width="13" height="13" alt="">
+      </span>
+    </button>
+  </header>
+
+  <!-- Panel desplegable Menú (frame 49:121) -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-backdrop" data-close-menu></div>
+    <aside class="menu-panel" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+      <!-- Filamentos suaves dentro del panel oscuro (solo en escritorio sobre Inicio) -->
+      <img
+        src="assets/filamentos.svg"
+        alt=""
+        class="menu-panel__filaments"
+        aria-hidden="true"
+      >
+      <!-- Rótulo invertido "Galilea" cuando el menú se abre desde Inicio -->
+      <span class="menu-panel__ghost-word" aria-hidden="true">Galilea</span>
+
+      <button
+        type="button"
+        class="menu-panel__close"
+        data-close-menu
+        aria-label="Cerrar menú"
+      >
+        <span class="dot-grid dot-grid--light" aria-hidden="true">
+          <img src="assets/dot-light-filled.svg" width="13" height="13" alt="">
+          <img src="assets/dot-light-filled.svg" width="13" height="13" alt="">
+          <img src="assets/dot-light-bottom-left.svg" width="13" height="13" alt="">
+          <img src="assets/dot-light-bottom-right.svg" width="13" height="13" alt="">
+        </span>
+      </button>
+
+      <nav class="menu-panel__nav" aria-label="Menú principal">
+        <a href="#proyectos" class="menu-panel__link" data-nav="proyectos">Proyectos</a>
+        <a href="#sobre-mi" class="menu-panel__link" data-nav="sobre-mi">Sobre mí</a>
+        <a href="#contacto" class="menu-panel__link" data-nav="contacto">Contacto</a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="views">
+
+    <!-- 01 // INICIO (frames 2:2, 1:75912, 1:76040) -->
+    <section class="view view--inicio is-active" id="view-inicio" aria-label="Inicio">
+      <div class="hero">
+        <div class="hero__filaments" aria-hidden="true">
+          <img src="assets/filamentos.svg" width="843.75" height="729.65" alt="">
+        </div>
+
+        <div class="hero__presentation">
+          <p class="hero__role">Diseñadora de producto</p>
+          <h1 class="hero__title">Galilea</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // PROYECTOS (frame 7:325) -->
+    <section class="view view--proyectos" id="view-proyectos" aria-label="Proyectos" hidden>
+      <div class="projects">
+        <h1 class="projects__eyebrow">[PROYECTOS]</h1>
+
+        <div class="projects__rail" id="projectsRail" tabindex="0" aria-label="Galería horizontal de proyectos">
+          <a href="#tacto" class="project-card" data-project="tacto" data-index="0" aria-label="Ver proyecto 01 Tacto">
+            <img
+              src="assets/project-01-tacto.jpg"
+              alt="Proyecto Tacto — editorial y tipografía impresa"
+              class="project-card__img project-card__img--tacto"
+              draggable="false"
+            >
+          </a>
+
+          <button type="button" class="project-card" data-project="telefonica" data-index="1" data-soon="02// TELEFÓNICA" aria-label="Proyecto 02 Telefónica (próximamente)">
+            <img
+              src="assets/project-02-telefonica.jpg"
+              alt="Proyecto Telefónica — experiencia VR y onboarding"
+              class="project-card__img project-card__img--telefonica"
+              draggable="false"
+            >
+          </button>
+
+          <button type="button" class="project-card" data-project="focus" data-index="2" data-soon="03// FOCUS" aria-label="Proyecto 03 Focus (próximamente)">
+            <img
+              src="assets/project-03-focus.jpg"
+              alt="Proyecto Focus — diseño de producto"
+              class="project-card__img project-card__img--focus"
+              draggable="false"
+            >
+          </button>
+
+          <button type="button" class="project-card" data-project="chile" data-index="3" data-soon="04// CHILE" aria-label="Proyecto 04 Chile (próximamente)">
+            <img
+              src="assets/project-04-chile.jpg"
+              alt="Proyecto Chile — producto e infraestructura"
+              class="project-card__img project-card__img--chile"
+              draggable="false"
+            >
+          </button>
+
+          <button type="button" class="project-card" data-project="cafeliko" data-index="4" data-soon="05// CAFELIKO" aria-label="Proyecto 05 Cafeliko (próximamente)">
+            <img
+              src="assets/project-05-cafeliko.jpg"
+              alt="Proyecto Cafeliko — producto, packaging y servicio"
+              class="project-card__img project-card__img--cafeliko"
+              draggable="false"
+            >
+          </button>
+
+          <button type="button" class="project-card" data-project="mueble" data-index="5" data-soon="06// MUEBLE" aria-label="Proyecto 06 Mueble (próximamente)">
+            <img
+              src="assets/project-06-mueble.jpg"
+              alt="Proyecto Mueble — diseño de mobiliario"
+              class="project-card__img project-card__img--mueble"
+              draggable="false"
+            >
+          </button>
+        </div>
+
+        <ul class="project-list" id="projectList">
+          <li>
+            <a href="#tacto" class="project-list__row" data-index="0">
+              <span class="project-list__name">01// TACTO</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto, servicio.</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="1" data-soon="02// TELEFÓNICA">
+              <span class="project-list__name">02// TELEFÓNICA</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Experiencia VR, Onboarding.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="2" data-soon="03// FOCUS">
+              <span class="project-list__name">03// FOCUS</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="3" data-soon="04// CHILE">
+              <span class="project-list__name">04// CHILE</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto, Infraestructura</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="4" data-soon="05// CAFELIKO">
+              <span class="project-list__name">05// CAFELIKO</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto, packaging, servicio.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="5" data-soon="06// MUEBLE">
+              <span class="project-list__name">06// MUEBLE</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Mobiliario</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 // TACTO (frame 49:78) -->
+    <section class="view view--tacto" id="view-tacto" aria-label="Caso de estudio Tacto" hidden>
+      <article class="case-study">
+        <div class="case-study__hero">
+          <p class="case-study__label">//01 Tacto.</p>
+          <h1 class="case-study__title">¿Cómo<br>tangibilizar<br>las redes?</h1>
+        </div>
+
+        <div class="case-study__sections">
+          <section class="case-study__block" id="tacto-investigacion">
+            <h2>// Investigación</h2>
+            <p class="case-study__placeholder">Espacio listo para añadir contexto, entrevistas y hallazgos de investigación.</p>
+          </section>
+
+          <section class="case-study__block" id="tacto-proceso">
+            <h2>// Proceso</h2>
+            <p class="case-study__placeholder">Espacio listo para añadir bocetos, iteraciones y prototipos.</p>
+          </section>
+
+          <section class="case-study__block" id="tacto-desarrollo">
+            <h2>// Desarrollo</h2>
+            <p class="case-study__placeholder">Espacio listo para añadir arquitectura, materiales o desarrollo del servicio.</p>
+          </section>
+
+          <section class="case-study__block" id="tacto-producto">
+            <h2>// Producto</h2>
+            <p class="case-study__placeholder">Espacio listo para añadir el resultado final y fotografías.</p>
+          </section>
+        </div>
+
+        <div class="case-study__back">
+          <a href="#proyectos" class="inline-link" data-nav="proyectos">← Volver a proyectos</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SOBRE MÍ (borrador mínimo editable) -->
+    <section class="view view--simple" id="view-sobre-mi" aria-label="Sobre mí" hidden>
+      <div class="simple-page">
+        <p class="simple-page__eyebrow">[SOBRE MÍ]</p>
+        <h1 class="simple-page__title">Diseñadora de producto.</h1>
+        <p class="simple-page__copy">
+          Sección en construcción. Cuando quieras, añade aquí tu biografía, formación, herramientas y experiencia.
+        </p>
+        <a href="#proyectos" class="inline-link" data-nav="proyectos">Ver proyectos →</a>
+      </div>
+    </section>
+
+    <!-- CONTACTO (borrador mínimo editable) -->
+    <section class="view view--simple" id="view-contacto" aria-label="Contacto" hidden>
+      <div class="simple-page">
+        <p class="simple-page__eyebrow">[CONTACTO]</p>
+        <h1 class="simple-page__title">Hablemos.</h1>
+        <p class="simple-page__copy">
+          Sección en construcción. Aquí puedes poner tu correo, LinkedIn, Instagram o disponibilidad para proyectos.
+        </p>
+        <a href="mailto:agalilea.design@gmail.com" class="inline-link">agalilea.design@gmail.com</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página / rótulos técnicos -->
+  <footer class="site-footer">
+    <span class="site-footer__left">PORTFOLIO</span>
+    <span class="site-footer__right" id="footerIndex">// INICIO</span>
+  </footer>
+
+  <!-- Aviso sutil para fichas aún no diseñadas en Figma -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
