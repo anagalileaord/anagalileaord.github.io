@@ -19,7 +19,7 @@
   const heroFilamentsImg = document.querySelector(".hero__filaments img");
   const navLinks = document.querySelectorAll("[data-nav]");
   const closeTriggers = document.querySelectorAll("[data-close-menu]");
-  const projectsRail = document.getElementById("projectsRail");
+  const projectsContainer = document.querySelector(".projects");
   const projectCards = document.querySelectorAll(".project-card");
   const projectRows = document.querySelectorAll(".project-list__row");
   const tactoNavLinks = document.querySelectorAll("[data-tacto-target]");
@@ -156,78 +156,48 @@
     }
   });
 
-  // Sincronización hover entre lista de proyectos y galería horizontal
-  function highlightProject(index) {
-    if (!projectsRail) return;
-    projectsRail.classList.add("has-highlight");
+  // Sincronización bidireccional hover entre lista y rejilla de 3 columnas
+  function highlightProject(index, shouldScroll = false) {
+    if (!projectsContainer) return;
+    projectsContainer.classList.add("has-highlight");
+
+    projectRows.forEach((row) => {
+      row.classList.toggle("is-highlighted", row.dataset.index === String(index));
+    });
+
     projectCards.forEach((card) => {
       const match = card.dataset.index === String(index);
       card.classList.toggle("is-highlighted", match);
-      if (match) {
-        const targetLeft = card.offsetLeft - 32;
-        projectsRail.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      if (match && shouldScroll) {
+        const rect = card.getBoundingClientRect();
+        const isOutOfView = rect.top < 24 || rect.bottom > window.innerHeight - 24;
+        if (isOutOfView) {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
     });
   }
 
   function clearHighlight() {
-    if (!projectsRail) return;
-    projectsRail.classList.remove("has-highlight");
+    if (!projectsContainer) return;
+    projectsContainer.classList.remove("has-highlight");
+    projectRows.forEach((row) => row.classList.remove("is-highlighted"));
     projectCards.forEach((card) => card.classList.remove("is-highlighted"));
   }
 
   projectRows.forEach((row) => {
-    row.addEventListener("mouseenter", () => highlightProject(row.dataset.index));
-    row.addEventListener("focus", () => highlightProject(row.dataset.index));
+    row.addEventListener("mouseenter", () => highlightProject(row.dataset.index, true));
+    row.addEventListener("focus", () => highlightProject(row.dataset.index, true));
     row.addEventListener("mouseleave", clearHighlight);
     row.addEventListener("blur", clearHighlight);
   });
 
-  // Arrastre suave con ratón en la galería horizontal
-  if (projectsRail) {
-    let isDown = false;
-    let moved = false;
-    let startX = 0;
-    let scrollLeft = 0;
-
-    projectsRail.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse") return;
-      isDown = true;
-      moved = false;
-      startX = e.pageX;
-      scrollLeft = projectsRail.scrollLeft;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isDown) return;
-      const walk = e.pageX - startX;
-      if (Math.abs(walk) > 6) {
-        moved = true;
-        projectsRail.classList.add("is-dragging");
-      }
-      if (moved) {
-        projectsRail.scrollLeft = scrollLeft - walk * 1.1;
-      }
-    });
-
-    window.addEventListener("pointerup", () => {
-      isDown = false;
-      projectsRail.classList.remove("is-dragging");
-    });
-
-    // Evitar click accidental tras arrastrar
-    projectsRail.addEventListener(
-      "click",
-      (e) => {
-        if (moved) {
-          e.preventDefault();
-          e.stopPropagation();
-          moved = false;
-        }
-      },
-      true
-    );
-  }
+  projectCards.forEach((card) => {
+    card.addEventListener("mouseenter", () => highlightProject(card.dataset.index, false));
+    card.addEventListener("focus", () => highlightProject(card.dataset.index, false));
+    card.addEventListener("mouseleave", clearHighlight);
+    card.addEventListener("blur", clearHighlight);
+  });
 
   // Navegación suave y resaltado por scroll en TACTO
   function setActiveTactoLink(sectionId) {

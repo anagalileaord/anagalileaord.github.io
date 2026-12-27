@@ -392,21 +392,21 @@ body[data-route="inicio"] .menu-panel__ghost-word {
 }
 
 /* =========================================================
-   Vista 02 // PROYECTOS (frame 7:325)
+   Vista 02 // PROYECTOS (título + listado + rejilla 3 columnas)
    ========================================================= */
 .view--proyectos {
-  padding: 68px 0 40px;
+  padding: 56px 0 64px;
 }
 
 .projects {
   width: 100%;
+  padding: 0 var(--pad-x);
   display: flex;
   flex-direction: column;
 }
 
 .projects__eyebrow {
-  margin: 0 0 24px;
-  padding: 0 var(--pad-x);
+  margin: 0 0 28px;
   font-size: 14px;
   font-weight: 700;
   line-height: 23px;
@@ -414,38 +414,89 @@ body[data-route="inicio"] .menu-panel__ghost-word {
   color: var(--black);
 }
 
-.projects__rail {
+/* Índice de proyectos con línea de puntos (debajo del título) */
+.project-list {
+  list-style: none;
+  margin: 0 0 52px;
+  padding: 0;
+  max-width: 560px;
+}
+
+.project-list__row {
+  width: 100%;
   display: flex;
-  gap: 16px;
-  padding: 16px var(--pad-x) 28px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  cursor: grab;
-  scroll-behavior: smooth;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.12em;
+  color: var(--black);
+  text-align: left;
+  opacity: 0.65;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
 }
 
-.projects__rail::-webkit-scrollbar {
-  display: none;
+.project-list__row.is-highlighted,
+.project-list__row:hover,
+.project-list__row:focus-visible {
+  opacity: 1;
+  transform: translateX(4px);
 }
 
-.projects__rail.is-dragging {
-  cursor: grabbing;
-  scroll-behavior: auto;
+.projects.has-highlight .project-list__row:not(.is-highlighted) {
+  opacity: 0.35;
+}
+
+.project-list__name {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.project-list__dots {
+  flex: 1 1 auto;
+  min-width: 18px;
+  border-bottom: 1.5px dotted rgba(0, 0, 0, 0.55);
+  transform: translateY(-4px);
+}
+
+.project-list__meta {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Rejilla de 3 columnas escalable por filas */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
 }
 
 .project-card {
   position: relative;
-  flex: 0 0 405px;
-  height: 284px;
+  width: 100%;
+  aspect-ratio: 405 / 284;
   overflow: hidden;
   display: block;
   background: #e6e3d8;
+  opacity: 0.68;
+  scroll-margin-top: 32px;
+  scroll-margin-bottom: 32px;
   transition: opacity 0.35s var(--ease), transform 0.4s var(--ease);
 }
 
-.projects__rail.has-highlight .project-card:not(.is-highlighted) {
-  opacity: 0.42;
+.project-card.is-highlighted,
+.project-card:hover,
+.project-card:focus-visible {
+  opacity: 1;
+}
+
+.projects.has-highlight .project-card:not(.is-highlighted) {
+  opacity: 0.34;
 }
 
 .project-card:hover .project-card__img,
@@ -508,56 +559,6 @@ body[data-route="inicio"] .menu-panel__ghost-word {
   left: -0.7%;
   top: -52.5%;
   object-fit: cover;
-}
-
-/* Índice de proyectos con línea de puntos */
-.project-list {
-  list-style: none;
-  margin: 44px 0 0;
-  padding: 0 var(--pad-x);
-  max-width: 560px;
-}
-
-.project-list__row {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 1px 0;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 23px;
-  letter-spacing: 0.12em;
-  color: var(--black);
-  text-align: left;
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
-}
-
-.project-list:hover .project-list__row:not(:hover) {
-  opacity: 0.42;
-}
-
-.project-list__row:hover {
-  transform: translateX(4px);
-}
-
-.project-list__name {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.project-list__dots {
-  flex: 1 1 auto;
-  min-width: 18px;
-  border-bottom: 1.5px dotted rgba(0, 0, 0, 0.55);
-  transform: translateY(-4px);
-}
-
-.project-list__meta {
-  white-space: nowrap;
-  flex-shrink: 0;
-  font-weight: 400;
-  letter-spacing: 0.04em;
 }
 
 /* =========================================================
@@ -1296,13 +1297,14 @@ body.theme-dark .site-footer {
     font-size: clamp(82px, 19.5vw, 150px);
   }
 
-  .project-card {
-    flex: 0 0 340px;
-    height: 238px;
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .project-list {
     max-width: 100%;
+    margin-bottom: 36px;
   }
 
   .tacto-inv__grid,
@@ -1387,13 +1389,13 @@ body.theme-dark .site-footer {
     padding-top: 32px;
   }
 
-  .project-card {
-    flex: 0 0 288px;
-    height: 202px;
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .project-list {
-    margin-top: 28px;
+    margin-bottom: 28px;
   }
 
   .project-list__row {

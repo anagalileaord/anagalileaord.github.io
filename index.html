@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="theme-light" data-route="inicio">
 
@@ -100,12 +100,57 @@
       </div>
     </section>
 
-    <!-- 02 // PROYECTOS (frame 7:325) -->
+    <!-- 02 // PROYECTOS (título + listado + rejilla de 3 columnas) -->
     <section class="view view--proyectos" id="view-proyectos" aria-label="Proyectos" hidden>
       <div class="projects">
         <h1 class="projects__eyebrow">[PROYECTOS]</h1>
 
-        <div class="projects__rail" id="projectsRail" tabindex="0" aria-label="Galería horizontal de proyectos">
+        <ul class="project-list" id="projectList">
+          <li>
+            <a href="#tacto" class="project-list__row" data-index="0">
+              <span class="project-list__name">01// TACTO</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto, servicio.</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="1" data-soon="02// TELEFÓNICA">
+              <span class="project-list__name">02// TELEFÓNICA</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Experiencia VR, Onboarding.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="2" data-soon="03// FOCUS">
+              <span class="project-list__name">03// FOCUS</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="3" data-soon="04// CHILE">
+              <span class="project-list__name">04// CHILE</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto, Infraestructura</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="4" data-soon="05// CAFELIKO">
+              <span class="project-list__name">05// CAFELIKO</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Producto, packaging, servicio.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="project-list__row" data-index="5" data-soon="06// MUEBLE">
+              <span class="project-list__name">06// MUEBLE</span>
+              <span class="project-list__dots" aria-hidden="true"></span>
+              <span class="project-list__meta">Mobiliario</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="projects__grid" id="projectsGrid" aria-label="Galería de proyectos">
           <a href="#tacto" class="project-card" data-project="tacto" data-index="0" aria-label="Ver proyecto 01 Tacto">
             <img
               src="assets/project-01-tacto.jpg"
@@ -160,51 +205,6 @@
             >
           </button>
         </div>
-
-        <ul class="project-list" id="projectList">
-          <li>
-            <a href="#tacto" class="project-list__row" data-index="0">
-              <span class="project-list__name">01// TACTO</span>
-              <span class="project-list__dots" aria-hidden="true"></span>
-              <span class="project-list__meta">Producto, servicio.</span>
-            </a>
-          </li>
-          <li>
-            <button type="button" class="project-list__row" data-index="1" data-soon="02// TELEFÓNICA">
-              <span class="project-list__name">02// TELEFÓNICA</span>
-              <span class="project-list__dots" aria-hidden="true"></span>
-              <span class="project-list__meta">Experiencia VR, Onboarding.</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="project-list__row" data-index="2" data-soon="03// FOCUS">
-              <span class="project-list__name">03// FOCUS</span>
-              <span class="project-list__dots" aria-hidden="true"></span>
-              <span class="project-list__meta">Producto</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="project-list__row" data-index="3" data-soon="04// CHILE">
-              <span class="project-list__name">04// CHILE</span>
-              <span class="project-list__dots" aria-hidden="true"></span>
-              <span class="project-list__meta">Producto, Infraestructura</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="project-list__row" data-index="4" data-soon="05// CAFELIKO">
-              <span class="project-list__name">05// CAFELIKO</span>
-              <span class="project-list__dots" aria-hidden="true"></span>
-              <span class="project-list__meta">Producto, packaging, servicio.</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="project-list__row" data-index="5" data-soon="06// MUEBLE">
-              <span class="project-list__name">06// MUEBLE</span>
-              <span class="project-list__dots" aria-hidden="true"></span>
-              <span class="project-list__meta">Mobiliario</span>
-            </button>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -555,6 +555,6 @@
   <!-- Aviso sutil para fichas aún no diseñadas en Figma -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
