@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body class="theme-light" data-route="inicio">
 
@@ -416,10 +416,14 @@
             </aside>
           </div>
 
-          <figure class="tacto-media-slot tacto-media-slot--wide reveal">
-            <div class="tacto-media-slot__frame">
-              <span class="tacto-media-slot__hint">Foto panorámica · Periódico TACTO y expositor urbano (PDF pág. 7)</span>
-            </div>
+          <figure class="tacto-media-slot tacto-media-slot--wide tacto-media-slot--filled reveal">
+            <img
+              src="assets/tacto-desarrollo-panoramica.jpg"
+              width="2000"
+              height="666"
+              alt="Persona leyendo el periódico físico TACTO junto al expositor metálico urbano"
+              loading="lazy"
+            >
           </figure>
         </section>
 
@@ -535,6 +539,6 @@
   <!-- Aviso sutil para fichas aún no diseñadas en Figma -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
